@@ -75,12 +75,14 @@ public class ApplicationConfig {
             config.router.apiBuilder(route.getRoutes());
             config.bundledPlugins.enableRouteOverview("/api/v1/routes");
             // CORS: giver frontenden lov til at kalde API'et fra en anden adresse.
-            // localhost:5173 er React-appen, mens den udvikles i Vite
+            // localhost:5173 er under udvikling, artprompt.torndalchristensen.dk er den deployede frontend
             config.bundledPlugins.enableCors(cors -> {
                 cors.addRule(rule -> {
-                    rule.allowHost("http://localhost:5173");
+                    rule.allowHost("http://localhost:5173", "https://artprompt.torndalchristensen.dk");
                 });
             });
+            // Svarer pænt på OPTIONS-requests til alle routes (preflight)
+            config.bundledPlugins.enableHttpAllowedMethodsOnRoutes();
         });
 
         // 3. Global Rate Limiting på alle API'routes
