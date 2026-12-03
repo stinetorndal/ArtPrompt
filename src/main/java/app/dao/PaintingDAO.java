@@ -96,5 +96,13 @@ public class PaintingDAO implements IDAO<Painting, Long> {
             return result.isEmpty() ? null : result.get(0);
         }
     }
-
+    // Finder alle malerier af én kunstner. artist er det fulde navn, fx "Frans Hals"
+    public List<Painting> findByArtist(String artist) {
+        try (EntityManager em = emf.createEntityManager()) {
+            TypedQuery<Painting> query = em.createQuery(
+                    "SELECT p FROM Painting p WHERE p.artist = :artist", Painting.class);
+            query.setParameter("artist", artist);
+            return query.getResultList();
+        }
+    }
 }

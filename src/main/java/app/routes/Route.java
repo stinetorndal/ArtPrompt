@@ -22,11 +22,13 @@ public class Route {
     private final RijksmuseumController rijksmuseumController;
     private final SavedPaintingController savedPaintingController;
     private final HealthController healthController;
+    private final PaintingController paintingController;
 
     public Route(UserController userController, PromptWordController promptWordController,
                  UnsplashController unsplashController, SavedImageController savedImageController,
                  NoteController noteController, RijksmuseumController rijksmuseumController,
-                 SavedPaintingController savedPaintingController, HealthController healthController) {
+                 SavedPaintingController savedPaintingController, HealthController healthController,
+                 PaintingController paintingController) {
         this.userController = userController;
         this.promptWordController = promptWordController;
         this.unsplashController = unsplashController;
@@ -35,6 +37,7 @@ public class Route {
         this.rijksmuseumController = rijksmuseumController;
         this.savedPaintingController = savedPaintingController;
         this.healthController = healthController;
+        this.paintingController = paintingController;
     }
 
     public EndpointGroup getRoutes() {
@@ -84,7 +87,8 @@ public class Route {
 
                 // paintings endpoint - offentligt endpoint, henter malerier fra DB
                 path("/paintings", () -> {
-                    get("/random", savedPaintingController::getRandomPaintings, Role.ANYONE);
+                    get("/random", paintingController::getRandomPaintings, Role.ANYONE);
+                    get("/artists", paintingController::getArtists, Role.ANYONE);
                 });
                 //SavedPainting endpoints
                 path("/paintings", () -> {

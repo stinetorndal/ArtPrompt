@@ -53,6 +53,9 @@ public class ApplicationConfig {
         SavedPaintingService savedPaintingService = new SavedPaintingService(emf);
         SavedPaintingController savedPaintingController = new SavedPaintingController(savedPaintingService);
 
+        PaintingCatalogService paintingCatalogService = new PaintingCatalogService(emf);
+        PaintingController paintingController = new PaintingController(paintingCatalogService);
+
         SecurityController securityController = new SecurityController();
 
         RateLimitController rateLimitController = new RateLimitController();
@@ -67,7 +70,8 @@ public class ApplicationConfig {
                 noteController,
                 rijksmuseumController,
                 savedPaintingController,
-                healthController
+                healthController,
+                paintingController
                 );
 
         // 2. Opret Javalin

@@ -20,6 +20,10 @@ Content-Type: application/json
     client.global.set("auth_token", response.body.token);
 %}
 
+### Hent malerier fra Rijksmuseum igen (kræver admin)
+GET {{host}}/api/v1/rijksmuseum/fetch-all
+Authorization: Bearer {{auth_token}}
+
 ### 3. Kald beskyttet endpoint med token i header
 GET {{host}}/api/v1/paintings/user/{{admin_id}}
 Authorization: Bearer {{auth_token}}

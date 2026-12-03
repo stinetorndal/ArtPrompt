@@ -7,29 +7,25 @@ import app.entities.SavedPainting;
 import app.entities.User;
 import app.exceptions.ApiException;
 import app.mappers.SavedPaintingMapper;
-import app.dao.PaintingDAO;
-import app.entities.Painting;
 import jakarta.persistence.EntityManagerFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
-//Denne klasse gemmer malerier fra DB(Rijksmuseum) for bruger
+//Denne klasse håndterer brugerens gemte malerier: gem et maleri og hent mine gemte malerier.
+//Kataloget med alle malerier ligger i PaintingCatalogService
 public class SavedPaintingService {
     private static final Logger logger = LoggerFactory.getLogger(SavedPaintingService.class);
     private final SavedPaintingDAO savedPaintingDAO;
     private final UserDAO userDAO;
     private final SavedPaintingMapper savedPaintingMapper;
-    private final PaintingDAO paintingDAO;
 
     public SavedPaintingService(EntityManagerFactory emf) {
         this.savedPaintingDAO = new SavedPaintingDAO(emf);
         this.userDAO = new UserDAO(emf);
         this.savedPaintingMapper = new SavedPaintingMapper();
-        this.paintingDAO = new PaintingDAO(emf);
     }
 
     //slår bruger op via dto, opretter entitet, gemmer i DAO, returnerer savedPaintingDTO
@@ -39,7 +35,6 @@ public class SavedPaintingService {
             logger.warn("Der findes ikke en bruger med det ID {}", dto.getUserId());
             throw new ApiException(404, "Brugeren blev ikke fundet med ID: " + dto.getUserId());
         }
-
         // Sikkerhedsventil: Check om maleriet allerede er gemt af denne bruger
         boolean alreadySaved = savedPaintingDAO.hasPaintingAlreadyBeenSavedByThisUserId(
                 dto.getExternalId(),
@@ -65,22 +60,4 @@ public class SavedPaintingService {
         }
         return dtos;
     }
-
-    // Henter et tilfældigt udvalg af gemte malerier fra databasen
-    public List<SavedPaintingDTO> getRandomPaintings(int limit) {
-        List<Painting> paintings = new ArrayList<>(paintingDAO.findAll());
-        Collections.shuffle(paintings);
-
-        List<SavedPaintingDTO> dtos = new ArrayList<>();
-        int count = Math.min(limit, paintings.size());
-
-        for (int i = 0; i < count; i++) {
-            dtos.add(savedPaintingMapper.fromCatalogPainting(paintings.get(i)));
-        }
-
-        logger.info("Returnerede {} tilfældige malerier fra databasen", dtos.size());
-        return dtos;
-    }
 }
-
-

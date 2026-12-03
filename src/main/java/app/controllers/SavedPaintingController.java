@@ -39,12 +39,5 @@ public class SavedPaintingController {
 
         ctx.status(200).json(paintingDTOs);
     }
-    //Sat til 5 - eventuelt ændre til 10 i frontend
-    public void getRandomPaintings (Context ctx) {
-        List<SavedPaintingDTO> randomPaintings =  savedPaintingService.getRandomPaintings(5);
-        logger.info("Hentede {} tilfældige malerier fra database", randomPaintings.size());
-
-        ctx.status(200).json(randomPaintings);
-    }
 
 }
