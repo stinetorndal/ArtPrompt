@@ -18,26 +18,41 @@
             this.paintingDAO = new PaintingDAO(emf);
         }
 
-        // Gemmer de fetchede malerier i DB hvis de ikke findes i forvejen
-        public int saveAllNewPaintings (List<SavedPaintingDTO> paintings) {
+                // Gemmer nye malerier. Findes maleriet allerede, men mangler billede, opdateres det
+        public int saveAllNewPaintings(List<SavedPaintingDTO> paintings) {
             int savedCount = 0;
+            int updatedCount = 0;
 
-            for (SavedPaintingDTO dto : paintings){
-                boolean exists = paintingDAO.existsByExternalId(dto.getExternalId());
+            for (SavedPaintingDTO dto : paintings) {
+                Painting existing = paintingDAO.findByExternalId(dto.getExternalId());
 
-                if (!exists) {
-                    Painting painting = new Painting();
-                    painting.setExternalId(dto.getExternalId());
-                    painting.setTitle(dto.getTitle());
-                    painting.setArtist(dto.getArtist());
-                    painting.setUrl(dto.getUrl());
-                    painting.setYear(dto.getYear());
-
-                    paintingDAO.create(painting);
+                if (existing == null) {
+                    paintingDAO.create(toEntity(dto));
                     savedCount++;
+                } else if (isMissingUrl(existing, dto)) {
+                    existing.setUrl(dto.getUrl());
+                    paintingDAO.update(existing);
+                    updatedCount++;
                 }
             }
-            logger.info("Gemte {} nye malerier i databasen ud af {} hentede", savedCount, paintings.size());
-            return savedCount;
+            logger.info("Gemte {} nye og opdaterede {} malerier ud af {} hentede",
+                    savedCount, updatedCount, paintings.size());
+            return savedCount + updatedCount;
+        }
+
+        // Laver en DTO om til en entitet, der kan gemmes
+        private Painting toEntity(SavedPaintingDTO dto) {
+            Painting painting = new Painting();
+            painting.setExternalId(dto.getExternalId());
+            painting.setTitle(dto.getTitle());
+            painting.setArtist(dto.getArtist());
+            painting.setUrl(dto.getUrl());
+            painting.setYear(dto.getYear());
+            return painting;
+        }
+
+        // Mangler det gemte maleri et billede, som vi nu har fundet?
+        private boolean isMissingUrl(Painting existing, SavedPaintingDTO dto) {
+            return existing.getUrl() == null && dto.getUrl() != null;
         }
     }

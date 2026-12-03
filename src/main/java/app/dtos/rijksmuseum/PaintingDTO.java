@@ -15,6 +15,11 @@ import java.util.List;
 @AllArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
 
+/*
+PaintingDTO spørger hver SubjectOfDTO:
+ "Har du et billede?" Den spørger sine DigitalObjectDTO'er, som spørger deres AccessPointDTO'er:
+  "Er du en iiif-adresse?" Den første, der svarer ja, bliver sendt hele vejen tilbage.
+ */
 //Rijksmuseum har oplysninger pakket ind i mange underobjekter, deraf strukturen
 public class PaintingDTO {
 
@@ -24,8 +29,9 @@ public class PaintingDTO {
     @JsonProperty("identified_by")
     private List<NameDTO> identifiedBy;
 
-    @JsonProperty("image")
-    private ImageDTO image;
+    //Rijksmuseum lægger billedet i subject_of, ikke i et felt der hedder image
+    @JsonProperty("subject_of")
+    private List<SubjectOfDTO> subjectOf;
 
     @JsonProperty("produced_by")
     private ProductionDTO producedBy;
@@ -60,9 +66,16 @@ public class PaintingDTO {
     }
 
     // Hjælpemetode til at hente billedets URL
+    //Finder billedets adresse ved at spørge hver post i subject_of
     public String getImageUrl() {
-        if (image != null && image.getContentUrl() != null) {
-            return image.getContentUrl(); // Eller det felt i ImageDTO der indeholder URL'en
+        if (subjectOf == null) {
+            return null;
+        }
+        for (SubjectOfDTO subject : subjectOf) {
+            String url = subject.findImageUrl();
+            if (url != null) {
+                return url;
+            }
         }
         return null;
     }

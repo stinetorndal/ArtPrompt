@@ -14,7 +14,7 @@ public class SavedPaintingMapper {
         if (paintingDTO == null) return null;
 
         //Nogle malerier har ikke fået lagt billede ind endnu, derfor null så koden fortsætter
-        String url = (paintingDTO.getImage() != null) ? paintingDTO.getImage().getContentUrl() : null;
+        String url = paintingDTO.getImageUrl();
         //Null så koden kan køre videre hvis man glemmer at sende kategori med
         String artist  = (artistCategory != null) ? artistCategory.name(): "Unknown Artist";
 

@@ -12,7 +12,7 @@ import java.util.List;
 //Denne klasse håndterer Painting-persistens
 public class PaintingDAO implements IDAO<Painting, Long> {
 
-    private static final Logger logger = LoggerFactory.getLogger(SavedImageDAO.class);
+    private static final Logger logger = LoggerFactory.getLogger(PaintingDAO.class);
     private final EntityManagerFactory emf;
 
     public PaintingDAO(EntityManagerFactory emf) {
@@ -84,13 +84,16 @@ public class PaintingDAO implements IDAO<Painting, Long> {
             em.close();
         }
     }
-    // Findes maleriet fra API allerede DB
-    public boolean existsByExternalId(String externalId) {
+
+    // Finder et maleri ud fra Rijksmuseums id. Giver null, hvis det ikke findes
+    public Painting findByExternalId(String externalId) {
         try (EntityManager em = emf.createEntityManager()) {
-            TypedQuery<Long> query = em.createQuery(
-                    "SELECT COUNT(p) FROM Painting p WHERE p.externalId = :externalId", Long.class);
+            TypedQuery<Painting> query = em.createQuery(
+                    "SELECT p FROM Painting p WHERE p.externalId = :externalId", Painting.class);
             query.setParameter("externalId", externalId);
-            return query.getSingleResult() > 0;
+            // getSingleResult kaster exception hvis der ikke er resultater. getResult giver tom liste
+            List<Painting> result = query.setMaxResults(1).getResultList();
+            return result.isEmpty() ? null : result.get(0);
         }
     }
 
