@@ -6,7 +6,7 @@ public enum ArtistCategory {
     BOLLONGIER("Hans Bollongier"),
     BREITNER("George Hendrik Breitner"),
     BRUEGHEL("Jan Brueghel"),
-    DOU("Gerard Dou"),
+    DOU("Gerrit Dou"),
     HALS("Frans Hals"),
     HOOCH("Pieter de Hooch"),
     ISRAELS("Jozef Israëls"),
