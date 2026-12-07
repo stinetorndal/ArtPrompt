@@ -6,3 +6,4 @@ GET {{host}}/api/v1/prompts/random
 
 ### 3. Test med parametre i URL'en (Happy Path - forventer 200 OK)
 GET {{host}}/api/v1/prompts/random?cat1=MOOD&cat2=ANIMALS
+

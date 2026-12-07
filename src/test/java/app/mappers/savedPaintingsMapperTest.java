@@ -53,6 +53,7 @@ class SavedPaintingMapperTest {
         // Arrange
         User user = new User("test@example.com", "password123");
         SavedPaintingDTO dto = new SavedPaintingDTO(
+                null,
                 "SK-A-2344",
                 "Mælkepigen",
                 "Johannes Vermeer",

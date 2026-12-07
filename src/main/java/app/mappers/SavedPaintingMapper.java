@@ -19,6 +19,7 @@ public class SavedPaintingMapper {
         String artist  = (artistCategory != null) ? artistCategory.name(): "Unknown Artist";
 
         return new SavedPaintingDTO(
+                null,
                 paintingDTO.getId(),
                 paintingDTO.getTitle(),
                 artist,
@@ -44,6 +45,7 @@ public class SavedPaintingMapper {
 
     //Når DTO kaldes skal parametre stå i præcis samme rækkefølge som i DTO
         return new SavedPaintingDTO(
+                painting.getId(),
                 painting.getExternalId(),
                 painting.getTitle(),
                 painting.getArtist(),
@@ -57,6 +59,7 @@ public class SavedPaintingMapper {
         if (painting == null) return null;
 
         return new SavedPaintingDTO(
+                null,
                 painting.getExternalId(),
                 painting.getTitle(),
                 painting.getArtist(),
