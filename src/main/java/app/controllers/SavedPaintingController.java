@@ -39,5 +39,14 @@ public class SavedPaintingController {
 
         ctx.status(200).json(paintingDTOs);
     }
+    //Sletter et gemt maleri. Kun ejeren eller en admin må slette den
+    public void deletePainting(Context ctx) {
+        Long id = RequestUtil.getLongPathParam(ctx, "id");
+        Long ownerId = savedPaintingService.getOwnerId(id);
+        RequestUtil.ensureOwnerIsAdminOrUser(ctx, ownerId);
+        savedPaintingService.deletePainting(id);
+        logger.info("Slettede gemt maleri med ID: {}", id);
+        ctx.status(204);
+    }
 
 }

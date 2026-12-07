@@ -22,10 +22,8 @@ public class SavedImageController {
     public void saveImage(Context ctx) {
 
         SavedImageDTO inputDTO = ctx.bodyAsClass(SavedImageDTO.class);
-
         inputDTO.setUserId(RequestUtil.getAuthenticatedUserId(ctx));
         SavedImageDTO resultDTO = savedImageService.saveImageForUser(inputDTO);
-
         logger.info("Gemte billede for bruger ID: {}", resultDTO.getUserId());
         ctx.status(201).json(resultDTO);
     }
@@ -36,8 +34,17 @@ public class SavedImageController {
         RequestUtil.ensureOwnerIsAdminOrUser(ctx, userId);
         List<SavedImageDTO> imageDTOs = savedImageService.getSavedImagesByUserId(userId);
         logger.info("Hentede {} gemte billeder for bruger ID: {}", imageDTOs.size(), userId);
-
         ctx.status(200).json(imageDTOs);
+    }
+
+    //Sletter et billede. Kun ejeren eller en admin må slette den
+    public void deleteImage(Context ctx) {
+        Long id = RequestUtil.getLongPathParam(ctx, "id");
+        Long ownerId = savedImageService.getOwnerId(id);
+        RequestUtil.ensureOwnerIsAdminOrUser(ctx, ownerId);
+        savedImageService.deleteImage(id);
+        logger.info("Slettede gemt billede med ID: {}", id);
+        ctx.status(204);
     }
 
 }

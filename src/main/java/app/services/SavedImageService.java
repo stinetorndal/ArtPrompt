@@ -59,4 +59,23 @@ public class SavedImageService {
         }
         return dtos;
     }
+    //Finder ejeren af et gemt billede, så controlleren kan tjekke adgang
+    public Long getOwnerId(Long id){
+        return findImageOrThrow(id).getUser().getId();
+    }
+    //Sletter et gemt billede
+    public void deleteImage(Long id) {
+        findImageOrThrow(id);
+        savedImageDAO.delete(id);
+    }
+
+    //Henter billedet eller kaster 404, hvis det ikke findes
+    private SavedImage findImageOrThrow(Long id) {
+        SavedImage image = savedImageDAO.findById(id);
+        if (image == null) {
+            throw new ApiException(404, "Billedet blev ikke fundet med ID: " + id);
+        }
+        return image;
+    }
 }
+

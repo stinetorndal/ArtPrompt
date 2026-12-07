@@ -69,6 +69,7 @@ public class Route {
                 path("/images", () -> {
                     post("/save", savedImageController::saveImage, Role.USER, Role.ADMIN);
                     get("/user/{userId}", savedImageController::getSavedImagesByUser, Role.USER, Role.ADMIN);
+                    delete("/{id}", savedImageController::deleteImage, Role.USER, Role.ADMIN);
                 });
 
                 //Note endpoints
@@ -94,6 +95,7 @@ public class Route {
                 path("/paintings", () -> {
                     post("/save", savedPaintingController::savePainting, Role.USER, Role.ADMIN);
                     get("/user/{userId}", savedPaintingController::getSavedPaintingsByUser, Role.USER, Role.ADMIN);
+                    delete("/{id}", savedPaintingController::deletePainting, Role.USER, Role.ADMIN);
                 });
             });
         };

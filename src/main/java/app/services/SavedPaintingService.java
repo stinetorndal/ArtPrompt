@@ -60,4 +60,23 @@ public class SavedPaintingService {
         }
         return dtos;
     }
+
+    //Finder ejeren af et gemt maleri, så controlleren kan tjekke adgang
+    public Long getOwnerId(Long id){
+        return findPaintingOrThrow(id).getUser().getId();
+    }
+    //Sletter et gemt maleri
+    public void deletePainting(Long id) {
+        findPaintingOrThrow(id);
+        savedPaintingDAO.delete(id);
+    }
+
+    //Henter maleriet eller kaster 404, hvis det ikke findes
+    private SavedPainting findPaintingOrThrow(Long id) {
+        SavedPainting painting = savedPaintingDAO.findById(id);
+        if (painting == null) {
+            throw new ApiException(404, "Billedet blev ikke fundet med ID: " + id);
+        }
+        return painting;
+    }
 }
