@@ -7,6 +7,9 @@ import app.utils.RequestUtil;
 import io.javalin.http.Context;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import app.dtos.promptword.NewPromptWordDTO;
+import app.exceptions.ApiException;
+import app.services.PromptWordAdminService;
 
 import java.util.List;
 
@@ -14,9 +17,11 @@ import java.util.List;
 public class PromptWordController {
     private static final Logger logger = LoggerFactory.getLogger(PromptWordController.class);
     private final PromptService promptService;
+    private final PromptWordAdminService promptWordAdminService;
 
-    public PromptWordController(PromptService promptService) {
+    public PromptWordController(PromptService promptService, PromptWordAdminService promptWordAdminService) {
         this.promptService = promptService;
+        this.promptWordAdminService = promptWordAdminService;
     }
 
     public void getCategories(Context ctx) {
@@ -33,5 +38,18 @@ public class PromptWordController {
         PromptWordDTO dto = promptService.generatePromptWordDTO(cat1, cat2);
         logger.info("Genererede prompt-ord for kategorierne {} og {}", cat1.name(), cat2.name());
         ctx.status(200).json(dto);
+    }
+
+    //Admin tilføjer et nyt ord. Kun ADMIN har adgang (styres i Route)
+    public void addWord(Context ctx) {
+        NewPromptWordDTO input;
+        try {
+            input = ctx.bodyAsClass(NewPromptWordDTO.class);
+            //catch fordi hvis admin prøver unknown category, kastes der 400 isf serverfejl 500
+        } catch (Exception e) {
+            throw new ApiException(400, "Ugyldig kategor eller forkert JSON");
+        }
+        NewPromptWordDTO result = promptWordAdminService.addWord(input);
+        ctx.status(201).json(result);
     }
 }

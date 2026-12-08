@@ -38,17 +38,6 @@ public class PromptService {
         return new PromptWordDTO(word1.getWord(), word2.getWord());
     }
 
-    //returnerer alle kategorier minus den brugeren allerede har valgt
-    public List<PromptCategory> getCategoriesAgainExcludingPickedOne(PromptCategory selectecCategory) {
-        List<PromptCategory> availableCategories = new ArrayList<>();
-        for (PromptCategory category : PromptCategory.values()) {
-            if (category != selectecCategory) {
-                availableCategories.add(category);
-            }
-        }
-        return availableCategories;
-    }
-
     //Gør ordene i kategorierne vilkårlige
     public PromptWord randomizeWordsFromPromptWordDAO(PromptCategory category) {
         logger.info("Udvælger tilfældigt ord for kategori: {}", category);
@@ -60,5 +49,6 @@ public class PromptService {
         int randomIndex = random.nextInt(wordsToBeRandomized.size());
         return wordsToBeRandomized.get(randomIndex);
     }
+
 }
 

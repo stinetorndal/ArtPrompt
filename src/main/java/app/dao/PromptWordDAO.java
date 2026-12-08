@@ -27,8 +27,32 @@ public class PromptWordDAO {
                             "SELECT p FROM PromptWord p WHERE p.category = :category", PromptWord.class)
                     .setParameter("category", category)
                     .getResultList();
-
         }
+    }
+
+    //Gemmer et nyt ord i Hetzner DB
+    public PromptWord create(PromptWord promptWord) {
+        try (EntityManager em = emf.createEntityManager()) {
+            em.getTransaction().begin();
+            em.persist(promptWord);
+            em.getTransaction().commit();
+            return promptWord;
+        }
+    }
+
+    //Tjekker om ordet allerede findes i kategorien. Store og små bogstaver tæller ikke
+    public boolean doesWordAlreadyExistInCategory(PromptCategory category, String word) {
+        try (EntityManager em = emf.createEntityManager()) {
+            Long count = em.createQuery(
+                    // count(p) tæller rækker isf at hente dem. Det er hurtigere, når jeg vil vide OM noget findes
+                     "SELECT COUNT(p) FROM PromptWord p " +
+                             "WHERE p.category = :category " +
+                             "AND LOWER(p.word) = LOWER(:word)", Long.class)
+                    .setParameter("category", category)
+                    .setParameter("word", word)
+                    .getSingleResult();
+            return  count > 0;
+            }
     }
 
 }

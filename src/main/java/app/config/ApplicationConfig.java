@@ -28,7 +28,7 @@ public class ApplicationConfig {
         UserController userController = new UserController(userService);
 
         PromptService promptService = new PromptService(emf);
-        PromptWordController promptWordController = new PromptWordController(promptService);
+        PromptWordController promptWordController = new PromptWordController(promptService, new PromptWordAdminService(emf));
 
         UnsplashService unsplashService = new UnsplashService();
         UnsplashController unsplashController = new UnsplashController(unsplashService);

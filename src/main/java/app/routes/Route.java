@@ -58,6 +58,7 @@ public class Route {
                 path("/prompts", () -> {
                     get("/categories", promptWordController::getCategories, Role.ANYONE);
                     get("/random", promptWordController::getRandomPrompt, Role.ANYONE);
+                    post("/words", promptWordController::addWord, Role.ADMIN);
                 });
 
                 // Unsplash endpoints
