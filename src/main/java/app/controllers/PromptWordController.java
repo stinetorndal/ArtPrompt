@@ -47,7 +47,8 @@ public class PromptWordController {
             input = ctx.bodyAsClass(NewPromptWordDTO.class);
             //catch fordi hvis admin prøver unknown category, kastes der 400 isf serverfejl 500
         } catch (Exception e) {
-            throw new ApiException(400, "Ugyldig kategor eller forkert JSON");
+            logger.warn("Kunne ikke læse nyt ord fra body: {}", e.getMessage());
+            throw new ApiException(400, "Ugyldig kategori eller forkert JSON");
         }
         NewPromptWordDTO result = promptWordAdminService.addWord(input);
         ctx.status(201).json(result);
