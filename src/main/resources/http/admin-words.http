@@ -1,0 +1,41 @@
+### Log ind som admin og gem tokenet
+POST https://torndalchristensen.dk/api/v1/auth/login
+Content-Type: application/json
+
+{ "email": "admin@test.dk", "password": "{{admin_password}}" }
+
+> {% client.global.set("adminToken", response.body.token); %}
+
+### 1. Gyldigt ord: forventer 201
+POST https://torndalchristensen.dk/api/v1/prompts/words
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "category": "ANIMALS", "word": "shark" }
+
+### 2. Samme ord igen, med stort P: forventer 409
+POST https://torndalchristensen.dk/api/v1/prompts/words
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "category": "ANIMALS", "word": "Shark" }
+
+### 3. Tomt ord: forventer 400
+POST https://torndalchristensen.dk/api/v1/prompts/words
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "category": "ANIMALS", "word": "   " }
+
+### 4. Ugyldig kategori: forventer 400
+POST https://torndalchristensen.dk/api/v1/prompts/words
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "category": "DRAGONS", "word": "drage" }
+
+### 5. Uden token: forventer 401
+POST https://torndalchristensen.dk/api/v1/prompts/words
+Content-Type: application/json
+
+{ "category": "ANIMALS", "word": "zebra" }
