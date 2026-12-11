@@ -15,7 +15,7 @@ Deployed base URL: `https://torndalchristensen.dk`
 | **POST** | `/api/v1/notes/save`                             | `NoteDTO`                  | `NoteDTO`                    | `(e4/e1)` 404 Not Found / 400 Bad Request                      |
 | **GET**  | `/api/v1/notes/user/{userid}`                    |                            | `List<Note>`                 | `(e4)` 404 Not Found                                           |
 | **GET**  | `/api/v1/rijksmuseum/artist?artist=REMBRANDT`    |                            | `List`                       | `(e1/e2)` 400 Bad Request / 500 Internal Server Error          |
-| **GET**  | `/api/v1/rijksmuseum/fetch-all`                  |                            | `FetchResultDTO`             | 401 Unauthorized / 403 Forbidden / 409 Conflict / 503 Service Unavailable |
+| **POST** | `/api/v1/rijksmuseum/fetch-all`                  |                            | `FetchResultDTO`             | 401 Unauthorized / 403 Forbidden / 409 Conflict / 503 Service Unavailable |
 | **POST** | `/api/v1/paintings/save`                         | `SavedPaintingDTO`         | `SavedPaintingDTO`           | `(e4/e1)` 404 Not Found / 400 Bad Request                      |
 | **GET**  | `/api/v1/paintings/user/{userid}`                |                            | `List<SavedPainting>`        | `(e4)` 404 Not Found                                           |
 | **GET**  | `/api/v1/paintings/random`                       |                            | `List<SavedPaintingDTO>`     | `(e4/e1)` 404 Not Found / 400 Bad Request                      |

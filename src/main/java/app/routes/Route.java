@@ -82,9 +82,10 @@ public class Route {
                 });
 
                 // Rijksmuseum endpoints
+                //fetch-all SKAL være POST. GET må kun hente, ikke ændre og her gemmes i DB = post
                 path("/rijksmuseum", () -> {
                     get("/artist", rijksmuseumController::getPaintingsByArtist, Role.ADMIN);
-                    get("/fetch-all", rijksmuseumController::fetchAllConcurrently, Role.ADMIN);
+                    post("/fetch-all", rijksmuseumController::fetchAllConcurrently, Role.ADMIN);
                 });
 
                 // paintings endpoint - offentligt endpoint, henter malerier fra DB

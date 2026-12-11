@@ -331,8 +331,8 @@ These require `Authorization: Bearer <token>`, so use an HTTP client such as an 
 
 | Method | URL | Description | Errors |
 |:-------|:----|:------------|:-------|
-| GET | `/api/v1/rijksmuseum/artist?artist=REMBRANDT` | Preview paintings for one artist from Rijksmuseum | 400, 500 |
-| GET | `/api/v1/rijksmuseum/fetch-all?threads=4` | Fetch all artists in parallel and save new paintings to the catalog. `threads` is 1 to 8, default 4. | 400, 401, 403, 409, 503 |
+| GET    | `/api/v1/rijksmuseum/artist?artist=REMBRANDT` | Preview paintings for one artist from Rijksmuseum | 400, 500 |
+| POST   | `/api/v1/rijksmuseum/fetch-all?threads=4` | Fetch all artists in parallel and save new paintings to the catalog. `threads` is 1 to 8, default 4. | 400, 401, 403, 409, 503 |
 
 Error codes for `fetch-all`: `400` invalid `threads`, `401` missing or expired token, `403` not an admin, `409` a fetch is already running, `503` fetching is switched off.
 

@@ -21,7 +21,7 @@ Content-Type: application/json
 %}
 
 ### Hent malerier fra Rijksmuseum igen (kræver admin)
-GET {{host}}/api/v1/rijksmuseum/fetch-all
+POST {{host}}/api/v1/rijksmuseum/fetch-all
 Authorization: Bearer {{auth_token}}
 
 ### 3. Kald beskyttet endpoint med token i header
