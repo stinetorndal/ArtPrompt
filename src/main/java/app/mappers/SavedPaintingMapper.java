@@ -31,11 +31,12 @@ public class SavedPaintingMapper {
 
         //Returnerer null hvis årstal mangler eller ikke kan læses som heltal, så koden kan køre videre
         private Integer parseYear(String yearString) {
-        if (yearString == null) return null;
+        // Ændret til 0, fordi int ikke må være null. Det er kun String
+        if (yearString == null) return 0;
         try {
             return Integer.parseInt(yearString.trim());
         } catch (NumberFormatException e) {
-            return null;
+            return 0;
         }
     }
 
