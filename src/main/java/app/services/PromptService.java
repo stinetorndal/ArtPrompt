@@ -32,6 +32,10 @@ public class PromptService {
     }
 
     public PromptWordDTO generatePromptWordDTO(PromptCategory cat1, PromptCategory cat2) {
+        // Dette er indsat som backend sikk.erhedsventil. Frontend validerer, backend beskytter
+        if (cat1 == cat2) {
+            throw new ApiException(400, "Vælg to forskellige kategorier");
+        }
         PromptWord word1 = randomizeWordsFromPromptWordDAO(cat1);
         PromptWord word2 = randomizeWordsFromPromptWordDAO(cat2);
 
