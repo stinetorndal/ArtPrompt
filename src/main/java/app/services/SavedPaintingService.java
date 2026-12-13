@@ -43,7 +43,8 @@ public class SavedPaintingService {
         if (alreadySaved) {
             logger.warn("Forsøg på at gemme dublet; externalId '{}' er allerede gemt for user ID {}",
                     dto.getExternalId(), dto.getUserId());
-            throw new ApiException(400, "Dette maleri er allerede gemt på din liste.");
+            // 409 betyder "findes allerede"
+            throw new ApiException(409, "Dette maleri er allerede gemt på din liste.");
         }
         SavedPainting paintingToSave = savedPaintingMapper.toEntity(dto, user);
 

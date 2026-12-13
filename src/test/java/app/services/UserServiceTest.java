@@ -107,7 +107,7 @@ class UserServiceTest {
                 () -> userService.login(wrongPasswordInput)
         );
 
-        assertEquals(400, exception.getCode());
+        assertEquals(401, exception.getCode());
         assertTrue(exception.getMessage().contains("Forkert email eller adgangskode"));
     }
 }

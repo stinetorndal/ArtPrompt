@@ -43,7 +43,7 @@ public class SavedImageService {
         if (alreadySaved) {
             logger.warn("Forsøg på at gemme dublet; externalId '{}' er allerede gemt for user ID {}",
                     dto.getExternalId(), dto.getUserId());
-            throw new ApiException(400, "Dette maleri er allerede gemt på din liste.");
+            throw new ApiException(409, "Dette billede er allerede gemt på din liste.");
         }
         SavedImage savedEntity = savedImageDAO.create(imageToSave);
         return savedImageMapper.toDTO(savedEntity);

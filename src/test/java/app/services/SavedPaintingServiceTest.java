@@ -98,7 +98,7 @@ class SavedPaintingServiceTest {
 
         ApiException ex = assertThrows(ApiException.class,
                 () -> service.savePaintingForUser(makeDto("SK-C-5", "Nattevagten", user1.getId())));
-        assertEquals(400, ex.getCode());
+        assertEquals(409, ex.getCode());
     }
 
     @Test
