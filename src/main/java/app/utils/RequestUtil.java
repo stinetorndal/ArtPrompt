@@ -1,7 +1,7 @@
 package app.utils;
 
-import app.routes.Role;
 import app.exceptions.ApiException;
+import app.routes.Role;
 import io.javalin.http.Context;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

@@ -3,21 +3,20 @@ package app.controllers;
 import app.dtos.savedpaintings.FetchResultDTO;
 import app.dtos.savedpaintings.SavedPaintingDTO;
 import app.entities.ArtistCategory;
+import app.exceptions.ApiException;
 import app.mappers.SavedPaintingMapper;
 import app.services.PaintingsFetcherService;
 import app.services.RijksmuseumService;
 import app.services.SaveFetchedPaintingsService;
-import app.utils.Utils;
 import app.utils.RequestUtil;
+import app.utils.Utils;
 import io.javalin.http.Context;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import app.exceptions.ApiException;
-
-import java.util.concurrent.atomic.AtomicBoolean;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 //Denne klasse tager sig af henvendelser fra bruger , der handler om malerier fra API Rijksmuseum
 public class RijksmuseumController {

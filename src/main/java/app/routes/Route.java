@@ -1,14 +1,9 @@
 package app.routes;
 
 import app.controllers.*;
-
 import io.javalin.apibuilder.EndpointGroup;
 
-import static io.javalin.apibuilder.ApiBuilder.path;
-import static io.javalin.apibuilder.ApiBuilder.get;
-import static io.javalin.apibuilder.ApiBuilder.post;
-import static io.javalin.apibuilder.ApiBuilder.put;
-import static io.javalin.apibuilder.ApiBuilder.delete;
+import static io.javalin.apibuilder.ApiBuilder.*;
 
 //Her ligger alle routes og controllerne instantieres, applikationens vejkort
 //Route er bindeled mellem controller og Javalin-server

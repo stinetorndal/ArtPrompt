@@ -2,9 +2,9 @@ package app.controllers;
 
 import app.routes.Role;
 import app.utils.JwtUtils;
+import app.utils.RequestUtil;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.auth0.jwt.interfaces.DecodedJWT;
-import app.utils.RequestUtil;
 import io.javalin.http.Context;
 import io.javalin.http.ForbiddenResponse;
 import io.javalin.http.HandlerType;

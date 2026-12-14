@@ -1,19 +1,17 @@
 package app.controllers;
 
 import app.dtos.savedimages.SavedImageDTO;
-import app.services.SavedImageService;
-import io.javalin.http.Context;
 import app.exceptions.ApiException;
 import app.routes.Role;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
+import app.services.SavedImageService;
+import io.javalin.http.Context;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 //Formålet er at teste at Controller kalder Service når der kommer Javalin-kald. Og sender korrekt statuskode

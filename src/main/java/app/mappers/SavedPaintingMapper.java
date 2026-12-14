@@ -3,9 +3,9 @@ package app.mappers;
 import app.dtos.rijksmuseum.PaintingDTO;
 import app.dtos.savedpaintings.SavedPaintingDTO;
 import app.entities.ArtistCategory;
+import app.entities.Painting;
 import app.entities.SavedPainting;
 import app.entities.User;
-import app.entities.Painting;
 
 //Oversætter objekt fra JPA til API og omvendt
 public class SavedPaintingMapper {
