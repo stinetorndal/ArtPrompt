@@ -15,7 +15,7 @@ import java.util.List;
 //Denne klasse henter malerier fra Rijksmuseum
 public class RijksmuseumService {
     private static final Logger logger = LoggerFactory.getLogger(RijksmuseumService.class);
-    private APIService apiService = new APIService();
+    private final APIService apiService = new APIService();
     private static final int MAX_PAINTINGS_PER_ARTIST = 40; //ændret fra 20
 
     //Søger hos Rijksmuseum efter malerier, returnerer id'er
