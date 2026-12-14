@@ -18,7 +18,7 @@ public class SavedPaintingController {
     public SavedPaintingController(SavedPaintingService savedPaintingService) {
         this.savedPaintingService = savedPaintingService;
     }
-    //Gemmer malerie fra Rijksmuseum(i DB). Bruger kommer fra token, userId i body ignoreres
+    //Gemmer maleri fra Rijksmuseum(i DB). Bruger kommer fra token, userId i body ignoreres
     public void savePainting(Context ctx) {
 
         SavedPaintingDTO inputDTO = ctx.bodyAsClass(SavedPaintingDTO.class);
@@ -30,7 +30,7 @@ public class SavedPaintingController {
         ctx.status(201).json(resultDTO);
     }
 
-    //Henter de billeder, given bruger har gemt
+    //Henter de malerier, given bruger har gemt
     public void getSavedPaintingsByUser(Context ctx) {
         Long userId = RequestUtil.getLongPathParam(ctx, "userId");
         RequestUtil.ensureOwnerIsAdminOrUser(ctx, userId);

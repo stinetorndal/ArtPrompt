@@ -29,7 +29,7 @@ public enum ArtistCategory {
     VERMEER("Johannes Vermeer"),
     WITSEN("Willem Witsen");
 
-    //Konstruktør og getter fordi mine enum-værdier og Rikjsmuseums API ikke er de samme
+    //Konstruktør og getter fordi mine enum-værdier og Rijksmuseums API ikke er de samme
     //Og for at undgå if else, toLowerCase mv
     private final String apiQuery;
 

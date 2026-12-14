@@ -19,8 +19,7 @@ public class PromptWordDAO {
         this.emf = emf;
     }
 
-    //getRandomWordByCategory
-    //Henter alle ord fra databasen og bruger Random til at vælge vilkårligt
+        //Henter alle ord fra databasen og bruger Random til at vælge vilkårligt
     public List<PromptWord> getWordByCategory(PromptCategory category) {
         try (EntityManager em = emf.createEntityManager()) {
             return em.createQuery(  //Vi leder efter et PromptWord-objekt

@@ -42,7 +42,7 @@ public class PaintingsFetcherServiceTest {
         assertTrue(result.getTotalDurationMs() > 0, "Tidsforbruger skal være større end 0 ms");
 
         System.out.println("------ TEST 2: TIDSFORBRUG ------");
-        System.out.println("Samlet itdsforbrug for fetching: " + result.getTotalDurationMs() + " ms");
+        System.out.println("Samlet tidsforbrug for fetching: " + result.getTotalDurationMs() + " ms");
 
         //Udskriv tid per kunstner-kategori
         result.getStats().forEach(stat ->
